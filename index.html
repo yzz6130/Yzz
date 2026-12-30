@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bury.Myself. / YZZ 个人主页与常用工具导航：X、YouTube、GitHub、Gmail 与常用 AI。" />
+  <meta name="theme-color" content="#070708" />
+  <meta property="og:title" content="Bury.Myself. / YZZ — 主页导航" />
+  <meta property="og:description" content="个人社交主页（X、YouTube、GitHub）与常用工具导航。" />
+  <meta property="og:type" content="website" />
+  <title>Bury.Myself. / YZZ — 主页导航</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Crect width='24' height='24' rx='6' fill='%23000000'/%3E%3Cpath transform='scale(0.62) translate(7.2 7.2)' d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #070708;
+      --surface: rgba(20, 20, 23, 0.78);
+      --border: rgba(255, 255, 255, 0.1);
+      --item-bg: rgba(255, 255, 255, 0.035);
+      --item-bg-hover: rgba(255, 255, 255, 0.075);
+      --text: #f5f5f7;
+      --muted: #9898a3;
+      --yt-red: #ff0033;
+      --github: #e6edf3;
+      --gmail: #ea4335;
+      --gemini: #60a5fa;
+      --claude: #d97757;
+      --chatgpt: #10a37f;
+      --muse: #a78bfa;
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
+      pointer-events: none;
+    }
+
+    .glow {
+      position: fixed;
+      width: 640px;
+      height: 640px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(96, 165, 250, 0.09) 0%, transparent 50%),
+        radial-gradient(circle at 70% 38%, rgba(255, 0, 51, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 76%, rgba(16, 163, 127, 0.08) 0%, transparent 50%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      filter: blur(48px);
+      pointer-events: none;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 30px 24px 24px;
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    .badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(152, 152, 163, 0.78);
+      margin: 0 4px 10px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px;
+      border-radius: 18px;
+      background: var(--item-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .link-row:hover {
+      background: var(--item-bg-hover);
+      transform: translateY(-2px);
+    }
+
+    .link-row.x:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .link-row.youtube:hover {
+      border-color: rgba(255, 0, 51, 0.48);
+    }
+
+    .link-row.github:hover {
+      border-color: rgba(230, 237, 243, 0.38);
+    }
+
+    .link-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 9px 10px 9px 11px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .icon-box {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .link-row:hover .icon-box {
+      transform: scale(1.04);
+    }
+
+    .link-row.x .icon-box {
+      background: #121215;
+      color: #ffffff;
+    }
+
+    .link-row.youtube .icon-box {
+      background: rgba(255, 0, 51, 0.14);
+      border-color: rgba(255, 0, 51, 0.26);
+      color: var(--yt-red);
+    }
+
+    .link-row.github .icon-box {
+      background: rgba(230, 237, 243, 0.1);
+      border-color: rgba(230, 237, 243, 0.22);
+      color: var(--github);
+    }
+
+    .icon-box svg {
+      width: 21px;
+      height: 21px;
+      fill: currentColor;
+    }
+
+    .meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .title-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 2px;
+    }
+
+    .name {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .platform-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .link-row.youtube .platform-tag {
+      background: rgba(255, 0, 51, 0.15);
+      color: #ff6b81;
+    }
+
+    .link-row.github .platform-tag {
+      background: rgba(230, 237, 243, 0.12);
+      color: #d0d7de;
+    }
+
+    .handle {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .arrow {
+      flex-shrink: 0;
+      width: 17px;
+      height: 17px;
+      color: var(--muted);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .link-row:hover .arrow {
+      color: var(--text);
+      transform: translate(2px, -2px);
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      margin-right: 4px;
+      border-radius: 11px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+    }
+
+    .copy-btn.copied {
+      color: var(--success);
+      background: rgba(52, 211, 153, 0.1);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .copy-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.07);
+      margin: 20px 4px 18px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .tool-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 16px;
+      background: var(--item-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tool-card:hover {
+      background: var(--item-bg-hover);
+      transform: translateY(-2px);
+    }
+
+    .tool-card.gmail:hover {
+      border-color: rgba(234, 67, 53, 0.5);
+    }
+
+    .tool-card.gemini:hover {
+      border-color: rgba(96, 165, 250, 0.5);
+    }
+
+    .tool-card.claude:hover {
+      border-color: rgba(217, 119, 87, 0.5);
+    }
+
+    .tool-card.chatgpt:hover {
+      border-color: rgba(16, 163, 127, 0.5);
+    }
+
+    .tool-card.muse:hover {
+      border-color: rgba(167, 139, 250, 0.5);
+    }
+
+    .tool-card.gmail {
+      grid-column: span 2;
+    }
+
+    .tool-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .tool-card:hover .tool-icon {
+      transform: scale(1.06);
+    }
+
+    .tool-card.gmail .tool-icon {
+      background: rgba(234, 67, 53, 0.14);
+      border: 1px solid rgba(234, 67, 53, 0.28);
+      color: var(--gmail);
+    }
+
+    .tool-card.gemini .tool-icon {
+      background: rgba(96, 165, 250, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      color: var(--gemini);
+    }
+
+    .tool-card.claude .tool-icon {
+      background: rgba(217, 119, 87, 0.14);
+      border: 1px solid rgba(217, 119, 87, 0.28);
+      color: var(--claude);
+    }
+
+    .tool-card.chatgpt .tool-icon {
+      background: rgba(16, 163, 127, 0.14);
+      border: 1px solid rgba(16, 163, 127, 0.28);
+      color: var(--chatgpt);
+    }
+
+    .tool-card.muse .tool-icon {
+      background: rgba(167, 139, 250, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      color: var(--muse);
+    }
+
+    .tool-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .tool-meta {
+      min-width: 0;
+    }
+
+    .tool-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .tool-domain {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(152, 152, 163, 0.72);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(24, 24, 28, 0.94);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 10;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 26px 16px 20px;
+        border-radius: 24px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .tool-card {
+        padding: 11px 10px;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+
+  <main class="wrapper">
+    <section class="card" aria-label="个人主页与常用工具导航">
+      <header class="header">
+        <div class="badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Personal Links</span>
+        </div>
+        <h1>我的主页</h1>
+        <p class="subtitle">点击卡片前往对应平台或常用工具</p>
+      </header>
+
+      <p class="section-label">社交与代码主页</p>
+      <div class="links">
+        <!-- X Profile -->
+        <div class="link-row x">
+          <a
+            class="link-main"
+            href="https://x.com/BuryMyself"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="前往 Bury.Myself. 的 X 主页"
+          >
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </span>
+            <span class="meta">
+              <span class="title-line">
+                <span class="name">Bury.Myself.</span>
+                <span class="platform-tag">X</span>
+              </span>
+              <span class="handle">@BuryMyself</span>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+          <button
+            class="copy-btn"
+            type="button"
+            data-url="https://x.com/BuryMyself"
+            data-label="X 主页链接"
+            title="复制 X 主页链接"
+            aria-label="复制 X 主页链接"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- YouTube Profile -->
+        <div class="link-row youtube">
+          <a
+            class="link-main"
+            href="https://www.youtube.com/@yzz908"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="前往 YZZ 的 YouTube 主页"
+          >
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </span>
+            <span class="meta">
+              <span class="title-line">
+                <span class="name">YZZ</span>
+                <span class="platform-tag">YouTube</span>
+              </span>
+              <span class="handle">@yzz908</span>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+          <button
+            class="copy-btn"
+            type="button"
+            data-url="https://www.youtube.com/@yzz908"
+            data-label="YouTube 主页链接"
+            title="复制 YouTube 主页链接"
+            aria-label="复制 YouTube 主页链接"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- GitHub Profile -->
+        <div class="link-row github">
+          <a
+            class="link-main"
+            href="https://github.com/yzz6130"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="前往 yzz6130 的 GitHub 主页"
+          >
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+            </span>
+            <span class="meta">
+              <span class="title-line">
+                <span class="name">yzz6130</span>
+                <span class="platform-tag">GitHub</span>
+              </span>
+              <span class="handle">github.com/yzz6130</span>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+          <button
+            class="copy-btn"
+            type="button"
+            data-url="https://github.com/yzz6130"
+            data-label="GitHub 主页链接"
+            title="复制 GitHub 主页链接"
+            aria-label="复制 GitHub 主页链接"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <p class="section-label">常用工具 &amp; AI</p>
+      <div class="tools-grid">
+        <!-- Gmail -->
+        <a
+          class="tool-card gmail"
+          href="https://mail.google.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="打开 Gmail"
+        >
+          <span class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+            </svg>
+          </span>
+          <span class="tool-meta">
+            <span class="tool-name">Gmail</span>
+            <span class="tool-domain">mail.google.com</span>
+          </span>
+        </a>
+
+        <!-- Gemini -->
+        <a
+          class="tool-card gemini"
+          href="https://gemini.google.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="打开 Gemini"
+        >
+          <span class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z" />
+            </svg>
+          </span>
+          <span class="tool-meta">
+            <span class="tool-name">Gemini</span>
+            <span class="tool-domain">gemini.google.com</span>
+          </span>
+        </a>
+
+        <!-- Claude -->
+        <a
+          class="tool-card claude"
+          href="https://claude.ai"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="打开 Claude"
+        >
+          <span class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+              <line x1="12" y1="3" x2="12" y2="21" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
+              <line x1="18.4" y1="5.6" x2="5.6" y2="18.4" />
+            </svg>
+          </span>
+          <span class="tool-meta">
+            <span class="tool-name">Claude</span>
+            <span class="tool-domain">claude.ai</span>
+          </span>
+        </a>
+
+        <!-- ChatGPT -->
+        <a
+          class="tool-card chatgpt"
+          href="https://chatgpt.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="打开 ChatGPT"
+        >
+          <span class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a4.5 4.5 0 0 1 4.2 6.1A4.5 4.5 0 0 1 19 16.5a4.5 4.5 0 0 1-6.1 2.7A4.5 4.5 0 0 1 5.5 16.5a4.5 4.5 0 0 1 2.3-7.4A4.5 4.5 0 0 1 12 3z" />
+              <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="tool-meta">
+            <span class="tool-name">ChatGPT</span>
+            <span class="tool-domain">chatgpt.com</span>
+          </span>
+        </a>
+
+        <!-- Muse -->
+        <a
+          class="tool-card muse"
+          href="https://muse.ai"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="打开 Muse"
+        >
+          <span class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 18V6l8 7 8-7v12" />
+            </svg>
+          </span>
+          <span class="tool-meta">
+            <span class="tool-name">Muse</span>
+            <span class="tool-domain">muse.ai</span>
+          </span>
+        </a>
+      </div>
+
+      <p class="footer">点击右侧图标可复制对应主页链接</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const COPY_ICON =
+      '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
+    const CHECK_ICON = '<polyline points="20 6 9 17 4 12"></polyline>';
+
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 1800);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const input = document.createElement("input");
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        document.body.removeChild(input);
+      }
+    }
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      let btnTimer = null;
+      btn.addEventListener("click", async () => {
+        const url = btn.dataset.url;
+        const label = btn.dataset.label || "链接";
+        await copyText(url);
+
+        const svg = btn.querySelector("svg");
+        btn.classList.add("copied");
+        svg.innerHTML = CHECK_ICON;
+        showToast(`已复制${label}`);
+
+        clearTimeout(btnTimer);
+        btnTimer = setTimeout(() => {
+          btn.classList.remove("copied");
+          svg.innerHTML = COPY_ICON;
+        }, 1800);
+      });
+    });
+  </script>
+</body>
+</html>
